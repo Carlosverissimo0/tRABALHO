@@ -1,0 +1,470 @@
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Programas com Laços de Repetição - Interativo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+  />
+  <style>
+    .counting {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.1em;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col items-center p-4 font-sans">
+  <h1 class="text-3xl font-bold mb-6 text-center text-blue-700">
+    Programas com Laços de Repetição - prof Luska
+  </h1>
+
+  <main class="w-full max-w-3xl space-y-6">
+
+    <!-- Contagem de 1 a 10 -->
+    <section class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-xl font-semibold mb-3 text-indigo-600 flex justify-between items-center">
+        Contagem de 1 a 10
+        <button data-action="contagem1a10" class="btn-action bg-indigo-600 text-white px-3 py-1 rounded hover:bg-indigo-700 transition flex items-center gap-2">
+          <i class="fas fa-play"></i> Mostrar
+        </button>
+      </h2>
+      <p class="mb-2">Números de 1 a 10 usando um laço <code>for</code>:</p>
+      <div id="contagem1a10Result" class="bg-gray-100 p-3 rounded font-mono text-lg text-gray-800 counting min-h-[2rem]"></div>
+    </section>
+
+    <!-- Números pares até 20 -->
+    <section class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-xl font-semibold mb-3 text-indigo-600 flex justify-between items-center">
+        Números pares até 20
+        <button data-action="pares1a20" class="btn-action bg-indigo-600 text-white px-3 py-1 rounded hover:bg-indigo-700 transition flex items-center gap-2">
+          <i class="fas fa-play"></i> Mostrar
+        </button>
+      </h2>
+      <p class="mb-2">Números pares de 1 até 20 usando um laço <code>while</code>:</p>
+      <div id="pares1a20Result" class="bg-gray-100 p-3 rounded font-mono text-lg text-gray-800 counting min-h-[2rem]"></div>
+    </section>
+
+    <!-- Tabuada do 5 -->
+    <section class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-xl font-semibold mb-3 text-indigo-600 flex justify-between items-center">
+        Tabuada do 5
+        <button data-action="tabuada5" class="btn-action bg-indigo-600 text-white px-3 py-1 rounded hover:bg-indigo-700 transition flex items-center gap-2">
+          <i class="fas fa-play"></i> Mostrar
+        </button>
+      </h2>
+      <p class="mb-2">Tabuada do número 5 (5 x 1 até 5 x 10) usando <code>for</code>:</p>
+      <div id="tabuada5Result" class="bg-gray-100 p-3 rounded font-mono text-gray-800 min-h-[2rem]"></div>
+    </section>
+
+    <!-- Soma dos números de 1 a 100 -->
+    <section class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-xl font-semibold mb-3 text-indigo-600 flex justify-between items-center">
+        Soma dos números de 1 a 100
+        <button data-action="soma1a100" class="btn-action bg-indigo-600 text-white px-3 py-1 rounded hover:bg-indigo-700 transition flex items-center gap-2">
+          <i class="fas fa-play"></i> Mostrar
+        </button>
+      </h2>
+      <p class="mb-2">Soma de todos os números de 1 até 100 usando <code>while</code>:</p>
+      <div id="soma1a100Result" class="bg-gray-100 p-3 rounded font-mono text-lg text-gray-800 min-h-[2rem]"></div>
+    </section>
+
+    <!-- Fatorial de um número -->
+    <section class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-xl font-semibold mb-3 text-indigo-600">Fatorial de um número</h2>
+      <p class="mb-2">Digite um número para calcular o fatorial usando <code>for</code>:</p>
+      <form id="fatorialForm" class="mb-3 flex flex-col sm:flex-row gap-3 items-center max-w-md">
+        <input
+          type="number"
+          id="fatorialInput"
+          min="0"
+          placeholder="Número inteiro ≥ 0"
+          class="border border-gray-300 rounded px-3 py-2 w-full sm:w-48 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          required
+        />
+        <button
+          type="submit"
+          class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 transition flex items-center gap-2"
+        >
+          <i class="fas fa-calculator"></i> Calcular
+        </button>
+      </form>
+      <div id="fatorialResult" class="bg-gray-100 p-3 rounded font-mono text-gray-800 min-h-[2rem]"></div>
+    </section>
+
+    <!-- Média de notas -->
+    <section class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-xl font-semibold mb-3 text-indigo-600 flex justify-between items-center">
+        Média de notas
+        <button data-action="mediaNotas" class="btn-action bg-indigo-600 text-white px-3 py-1 rounded hover:bg-indigo-700 transition flex items-center gap-2">
+          <i class="fas fa-play"></i> Mostrar
+        </button>
+      </h2>
+      <p class="mb-2">Notas simuladas em um array, cálculo da média usando <code>for</code>:</p>
+      <div id="mediaNotasResult" class="bg-gray-100 p-3 rounded font-mono text-lg text-gray-800 min-h-[2rem]"></div>
+    </section>
+
+    <!-- Contagem regressiva -->
+    <section class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-xl font-semibold mb-3 text-indigo-600">Contagem regressiva</h2>
+      <p class="mb-2">Digite um número para contagem regressiva até 0 usando <code>while</code>:</p>
+      <form id="contagemRegressivaForm" class="mb-3 flex flex-col sm:flex-row gap-3 items-center max-w-md">
+        <input
+          type="number"
+          id="contagemRegressivaInput"
+          min="0"
+          placeholder="Número inteiro ≥ 0"
+          class="border border-gray-300 rounded px-3 py-2 w-full sm:w-48 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          required
+        />
+        <button
+          type="submit"
+          class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 transition flex items-center gap-2"
+        >
+          <i class="fas fa-play"></i> Contar
+        </button>
+      </form>
+      <div id="contagemRegressivaResult" class="bg-gray-100 p-3 rounded font-mono text-gray-800 min-h-[2rem] counting"></div>
+    </section>
+
+    <!-- Impressão de ímpar -->
+    <section class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-xl font-semibold mb-3 text-indigo-600 flex justify-between items-center">
+        Impressão de ímpar
+        <button data-action="impares1a50" class="btn-action bg-indigo-600 text-white px-3 py-1 rounded hover:bg-indigo-700 transition flex items-center gap-2">
+          <i class="fas fa-play"></i> Mostrar
+        </button>
+      </h2>
+      <p class="mb-2">Números ímpares entre 1 e 50 usando <code>for</code>:</p>
+      <div id="impares1a50Result" class="bg-gray-100 p-3 rounded font-mono text-lg text-gray-800 counting min-h-[2rem]"></div>
+    </section>
+
+    <!-- Número primo -->
+    <section class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-xl font-semibold mb-3 text-indigo-600">Número primo</h2>
+      <p class="mb-2">Digite um número para verificar se é primo:</p>
+      <form id="primoForm" class="mb-3 flex flex-col sm:flex-row gap-3 items-center max-w-md">
+        <input
+          type="number"
+          id="primoInput"
+          min="2"
+          placeholder="Número inteiro ≥ 2"
+          class="border border-gray-300 rounded px-3 py-2 w-full sm:w-48 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          required
+        />
+        <button
+          type="submit"
+          class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 transition flex items-center gap-2"
+        >
+          <i class="fas fa-search"></i> Verificar
+        </button>
+      </form>
+      <div id="primoResult" class="bg-gray-100 p-3 rounded font-mono text-gray-800 min-h-[2rem]"></div>
+    </section>
+
+    <!-- Sequência de Fibonacci -->
+    <section class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-xl font-semibold mb-3 text-indigo-600 flex justify-between items-center">
+        Sequência de Fibonacci
+        <button data-action="fibonacci15" class="btn-action bg-indigo-600 text-white px-3 py-1 rounded hover:bg-indigo-700 transition flex items-center gap-2">
+          <i class="fas fa-play"></i> Mostrar
+        </button>
+      </h2>
+      <p class="mb-2">15 primeiros termos da sequência de Fibonacci usando <code>while</code>:</p>
+      <div id="fibonacci15Result" class="bg-gray-100 p-3 rounded font-mono text-lg text-gray-800 min-h-[2rem] counting"></div>
+    </section>
+
+    <!-- Jogo da adivinhação -->
+    <section class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-xl font-semibold mb-3 text-indigo-600">Jogo da adivinhação</h2>
+      <p class="mb-2">Tente adivinhar o número aleatório entre 1 e 50:</p>
+      <form id="adivinhacaoForm" class="mb-3 flex flex-col sm:flex-row gap-3 items-center max-w-md">
+        <input
+          type="number"
+          id="adivinhacaoInput"
+          min="1"
+          max="50"
+          placeholder="Número entre 1 e 50"
+          class="border border-gray-300 rounded px-3 py-2 w-full sm:w-48 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          required
+        />
+        <button
+          type="submit"
+          class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 transition flex items-center gap-2"
+        >
+          <i class="fas fa-question"></i> Tentar
+        </button>
+      </form>
+      <div id="adivinhacaoResult" class="bg-gray-100 p-3 rounded font-mono text-gray-800 min-h-[2rem]"></div>
+    </section>
+
+    <!-- Pirâmide de asteriscos -->
+    <section class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-xl font-semibold mb-3 text-indigo-600 flex justify-between items-center">
+        Pirâmide de asteriscos
+        <button data-action="piramide" class="btn-action bg-indigo-600 text-white px-3 py-1 rounded hover:bg-indigo-700 transition flex items-center gap-2">
+          <i class="fas fa-play"></i> Mostrar
+        </button>
+      </h2>
+      <p class="mb-2">Figura usando laços de repetição:</p>
+      <pre id="piramideResult" class="bg-gray-100 p-3 rounded font-mono text-lg text-gray-800 min-h-[6rem]"></pre>
+    </section>
+
+  </main>
+
+  <script>
+    // Helper function to display numbers one by one with delay
+    function displayCounting(element, items, separator = " ", delay = 150) {
+      element.textContent = "";
+      let i = 0;
+      return new Promise((resolve) => {
+        function next() {
+          if (i < items.length) {
+            element.textContent += items[i] + (i < items.length - 1 ? separator : "");
+            i++;
+            setTimeout(next, delay);
+          } else {
+            resolve();
+          }
+        }
+        next();
+      });
+    }
+
+    // Contagem de 1 a 10
+    async function contagem1a10() {
+      const el = document.getElementById("contagem1a10Result");
+      const numeros = [];
+      for (let i = 1; i <= 10; i++) numeros.push(i);
+      await displayCounting(el, numeros);
+    }
+
+    // Números pares até 20
+    async function pares1a20() {
+      const el = document.getElementById("pares1a20Result");
+      const pares = [];
+      let n = 1;
+      while (n <= 20) {
+        if (n % 2 === 0) pares.push(n);
+        n++;
+      }
+      await displayCounting(el, pares);
+    }
+
+    // Tabuada do 5
+    async function tabuada5() {
+      const el = document.getElementById("tabuada5Result");
+      el.textContent = "";
+      let i = 1;
+      return new Promise((resolve) => {
+        function next() {
+          if (i <= 10) {
+            el.textContent += `5 x ${i} = ${5 * i}\n`;
+            i++;
+            setTimeout(next, 200);
+          } else {
+            resolve();
+          }
+        }
+        next();
+      });
+    }
+
+    // Soma dos números de 1 a 100
+    async function soma1a100() {
+      const el = document.getElementById("soma1a100Result");
+      let soma = 0;
+      let x = 1;
+      el.textContent = "";
+      return new Promise((resolve) => {
+        function next() {
+          if (x <= 100) {
+            soma += x;
+            el.textContent = soma;
+            x++;
+            setTimeout(next, 10);
+          } else {
+            resolve();
+          }
+        }
+        next();
+      });
+    }
+
+    // Média de notas
+    async function mediaNotas() {
+      const el = document.getElementById("mediaNotasResult");
+      const notas = [7.5, 8.0, 6.5, 9.0, 7.0];
+      let somaNotas = 0;
+      el.textContent = "Calculando...";
+      for (let i = 0; i < notas.length; i++) {
+        somaNotas += notas[i];
+        el.textContent = `Somando: ${somaNotas.toFixed(2)}`;
+        await new Promise(r => setTimeout(r, 300));
+      }
+      const media = (somaNotas / notas.length).toFixed(2);
+      el.textContent = `Notas: ${notas.join(", ")} | Média: ${media}`;
+    }
+
+    // Impressão de ímpar
+    async function impares1a50() {
+      const el = document.getElementById("impares1a50Result");
+      const impares = [];
+      for (let i = 1; i <= 50; i++) {
+        if (i % 2 !== 0) impares.push(i);
+      }
+      await displayCounting(el, impares);
+    }
+
+    // Sequência de Fibonacci
+    async function fibonacci15() {
+      const el = document.getElementById("fibonacci15Result");
+      let fib = [0, 1];
+      let count = 2;
+      el.textContent = "0, 1";
+      while (count < 15) {
+        fib[count] = fib[count - 1] + fib[count - 2];
+        el.textContent += `, ${fib[count]}`;
+        count++;
+        await new Promise(r => setTimeout(r, 200));
+      }
+    }
+
+    // Pirâmide de asteriscos
+    async function piramide() {
+      const el = document.getElementById("piramideResult");
+      el.textContent = "";
+      for (let i = 1; i <= 5; i++) {
+        el.textContent += "*".repeat(i) + "\n";
+        await new Promise(r => setTimeout(r, 300));
+      }
+    }
+
+    // Event delegation for buttons with data-action
+    document.querySelectorAll(".btn-action").forEach(button => {
+      button.addEventListener("click", async () => {
+        const action = button.getAttribute("data-action");
+        button.disabled = true;
+        button.classList.add("opacity-50", "cursor-not-allowed");
+        switch (action) {
+          case "contagem1a10":
+            await contagem1a10();
+            break;
+          case "pares1a20":
+            await pares1a20();
+            break;
+          case "tabuada5":
+            await tabuada5();
+            break;
+          case "soma1a100":
+            await soma1a100();
+            break;
+          case "mediaNotas":
+            await mediaNotas();
+            break;
+          case "impares1a50":
+            await impares1a50();
+            break;
+          case "fibonacci15":
+            await fibonacci15();
+            break;
+          case "piramide":
+            await piramide();
+            break;
+        }
+        button.disabled = false;
+        button.classList.remove("opacity-50", "cursor-not-allowed");
+      });
+    });
+
+    // Fatorial
+    document.getElementById("fatorialForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const el = document.getElementById("fatorialResult");
+      const num = parseInt(document.getElementById("fatorialInput").value);
+      if (num < 0) {
+        el.textContent = "Digite um número inteiro maior ou igual a 0.";
+        return;
+      }
+      el.textContent = "Calculando...";
+      await new Promise(r => setTimeout(r, 300));
+      let fat = 1;
+      for (let i = 2; i <= num; i++) {
+        fat *= i;
+        el.textContent = `${num}! = ${fat}`;
+        await new Promise(r => setTimeout(r, 150));
+      }
+      if (num === 0) el.textContent = "0! = 1";
+    });
+
+    // Contagem regressiva
+    document.getElementById("contagemRegressivaForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const el = document.getElementById("contagemRegressivaResult");
+      let num = parseInt(document.getElementById("contagemRegressivaInput").value);
+      if (num < 0) {
+        el.textContent = "Digite um número inteiro maior ou igual a 0.";
+        return;
+      }
+      el.textContent = "";
+      while (num >= 0) {
+        el.textContent += num + (num > 0 ? " " : "");
+        await new Promise(r => setTimeout(r, 150));
+        num--;
+      }
+    });
+
+    // Número primo
+    document.getElementById("primoForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const el = document.getElementById("primoResult");
+      const num = parseInt(document.getElementById("primoInput").value);
+      if (num < 2) {
+        el.textContent = "Digite um número inteiro maior ou igual a 2.";
+        return;
+      }
+      el.textContent = "Verificando...";
+      await new Promise(r => setTimeout(r, 500));
+      let primo = true;
+      for (let i = 2; i <= Math.sqrt(num); i++) {
+        if (num % i === 0) {
+          primo = false;
+          break;
+        }
+      }
+      el.textContent = primo
+        ? `O número ${num} é primo.`
+        : `O número ${num} não é primo.`;
+    });
+
+    // Jogo da adivinhação
+    (function () {
+      const numeroSecreto = Math.floor(Math.random() * 50) + 1;
+      const form = document.getElementById("adivinhacaoForm");
+      const input = document.getElementById("adivinhacaoInput");
+      const resultDiv = document.getElementById("adivinhacaoResult");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const palpite = parseInt(input.value);
+        if (palpite < 1 || palpite > 50 || isNaN(palpite)) {
+          resultDiv.textContent = "Digite um número válido entre 1 e 50.";
+          return;
+        }
+        if (palpite === numeroSecreto) {
+          resultDiv.textContent = `Parabéns! Você acertou o número secreto: ${numeroSecreto}.`;
+          input.disabled = true;
+          form.querySelector("button").disabled = true;
+        } else if (palpite < numeroSecreto) {
+          resultDiv.textContent = "Tente um número maior.";
+        } else {
+          resultDiv.textContent = "Tente um número menor.";
+        }
+        input.value = "";
+        input.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
